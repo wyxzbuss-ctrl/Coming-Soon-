@@ -1,1 +1,302 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>În curând</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Orbitron',sans-serif;
+    color:white;
+
+    background:linear-gradient(
+        45deg,
+        #050505,
+        #003b25,
+        #001b3d,
+        #00ff88
+    );
+
+    background-size:400% 400%;
+    animation:gradient 12s infinite;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+
+.container{
+    text-align:center;
+    padding:30px;
+
+    background:rgba(0,0,0,0.45);
+
+    border-radius:25px;
+
+    border:2px solid #00ff88;
+
+    box-shadow:
+    0 0 20px #00ff88,
+    0 0 50px #00ff88;
+
+    backdrop-filter:blur(10px);
+}
+
+
+/* Imagine */
+
+.image-box{
+
+    display:inline-block;
+
+    padding:5px;
+
+    border-radius:25px;
+
+    background:linear-gradient(
+        45deg,
+        #00ff88,
+        #00ccff,
+        #00ff88
+    );
+
+    animation:rotate 5s linear infinite;
+
+}
+
+
+.image-box img{
+
+    width:300px;
+
+    border-radius:20px;
+
+    display:block;
+
+}
+
+
+@keyframes rotate{
+
+100%{
+    filter:hue-rotate(360deg);
+}
+
+}
+
+
+
+/* Titlu */
+
+h1{
+
+    margin-top:25px;
+
+    font-size:32px;
+
+    color:white;
+
+    -webkit-text-stroke:1px #00ff88;
+
+    text-shadow:
+    0 0 10px #00ff88,
+    0 0 25px #00ff88;
+
+    animation:pulse 2s infinite;
+
+}
+
+
+@keyframes pulse{
+
+50%{
+    transform:scale(1.05);
+}
+
+}
+
+
+
+.text{
+
+    margin-top:15px;
+
+    font-size:18px;
+
+    color:#ddd;
+
+}
+
+
+
+#countdown{
+
+    margin-top:25px;
+
+    font-size:40px;
+
+    color:#00ff88;
+
+    text-shadow:
+
+    0 0 15px #00ff88,
+
+    0 0 40px #00ff88;
+
+}
+
+
+
+/* Particule */
+
+.star{
+
+    position:absolute;
+
+    width:4px;
+
+    height:4px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:fall linear infinite;
+
+}
+
+
+@keyframes fall{
+
+from{
+    transform:translateY(100vh);
+}
+
+to{
+    transform:translateY(-100px);
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="image-box">
+
+<img src="poza.png">
+
+</div>
+
+
+<h1>În curând</h1>
+
+
+<div class="text">
+Lansarea începe în:
+</div>
+
+
+<div id="countdown"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+let data = new Date();
+
+data.setDate(data.getDate()+5);
+
+
+
+function update(){
+
+let acum = new Date();
+
+let diferenta = data-acum;
+
+
+let zile = Math.floor(diferenta/(1000*60*60*24));
+
+let ore = Math.floor((diferenta/(1000*60*60))%24);
+
+let minute = Math.floor((diferenta/(1000*60))%60);
+
+let secunde = Math.floor((diferenta/1000)%60);
+
+
+
+document.getElementById("countdown").innerHTML =
+zile+" zile "+ore+"h "+minute+"m "+secunde+"s";
+
+
+}
+
+
+setInterval(update,1000);
+
+update();
+
+
+
+// Creează particule
+
+for(let i=0;i<80;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+
+s.style.left=Math.random()*100+"vw";
+
+
+s.style.animationDuration=
+(Math.random()*8+3)+"s";
+
+
+s.style.animationDelay=
+Math.random()*5+"s";
+
+
+document.body.appendChild(s);
+
+}
+
+
+</script>
+
+
+</body>
+</html>
